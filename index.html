@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наши итоги года · Бу🦋 &amp; Вадим⭐</title>
+<style>
+  :root{
+    --bg:#f6d7d8; --bg2:#f9e2e2; --card:#fff6f5; --ink:#4a3b40; --ink2:#7a6469;
+    --bu:#f4a9bd; --bu2:#f7d9e3; --va:#9db6d6; --va2:#dce7f5;
+    --accent:#e8899c; --white:#ffffff; --shadow:0 10px 30px rgba(120,70,80,.14);
+    --r:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:
+      radial-gradient(circle at 15% 10%, #fbe6e7 0 18%, transparent 40%),
+      radial-gradient(circle at 85% 20%, #fbe0e3 0 16%, transparent 42%),
+      linear-gradient(160deg,var(--bg2),var(--bg));
+    line-height:1.55;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 90px}
+
+  /* ---------- COVER ---------- */
+  .cover{position:relative;text-align:center;padding:70px 20px 40px;overflow:hidden}
+  .cover h1{font-size:clamp(40px,8vw,86px);margin:0;line-height:.95;font-weight:800;letter-spacing:-1px;
+    color:#5a454c;text-shadow:0 4px 0 rgba(255,255,255,.6),0 8px 18px rgba(120,70,80,.18)}
+  .cover .sub{display:inline-block;margin:18px auto 6px;background:#fff;padding:12px 26px;border-radius:40px;
+    font-size:clamp(15px,2.4vw,20px);font-weight:700;color:#c05f78;box-shadow:var(--shadow)}
+  .cover .names{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 24px;font-weight:800;font-size:clamp(20px,3.5vw,30px)}
+  .cover .names .bu{color:#d7748c}.cover .names .va{color:#5f7ba6}.cover .names .amp{color:#c05f78;font-size:.8em}
+  .cover-cats{display:flex;justify-content:center;align-items:flex-end;gap:6px;position:relative;z-index:2}
+  .cover-cats img{width:clamp(120px,20vw,190px);filter:drop-shadow(0 10px 16px rgba(120,70,80,.22));animation:bob 3.4s ease-in-out infinite}
+  .cover-cats img.va{animation-delay:.6s}
+  .badge{position:absolute;z-index:3;font-size:34px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.15));animation:float 4s ease-in-out infinite}
+  .badge.b1{left:8%;top:14%}
+  .badge.b2{right:8%;top:12%;animation-delay:1.2s}
+  .badge.b3{right:16%;bottom:14%;animation-delay:.6s}
+  .badge.b4{left:16%;bottom:16%;animation-delay:1.8s;font-size:28px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+  .dots{position:absolute;left:0;right:0;bottom:0;height:60px;background:radial-gradient(circle at 10px 30px, rgba(255,255,255,.7) 8px, transparent 9px);background-size:40px 60px;opacity:.5}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-top:56px}
+  .sec-head{text-align:center;margin-bottom:26px}
+  .sec-head h2{font-size:clamp(26px,4.4vw,40px);margin:0;font-weight:800;color:#5a454c;display:inline-block;
+    background:#fff;padding:10px 30px;border-radius:40px;box-shadow:var(--shadow)}
+  .sec-head .em{font-size:28px}
+  .sec-head p{color:var(--ink2);margin:14px 0 0;font-size:15px}
+
+  .grid{display:grid;gap:22px}
+  .grid.cols2{grid-template-columns:repeat(2,1fr)}
+  .grid.cols3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:720px){.grid.cols3{grid-template-columns:1fr}.grid.cols2{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);position:relative;border:2px solid #fff}
+  .card h3{margin:0 0 6px;font-size:22px;font-weight:800;color:#5a454c;display:flex;align-items:center;gap:10px}
+  .card .note{color:var(--ink2);font-size:14.5px}
+
+  /* stat cards */
+  .stat{background:var(--card);border-radius:var(--r);padding:24px;text-align:center;box-shadow:var(--shadow);border:2px solid #fff}
+  .stat .num{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1}
+  .stat .lbl{margin-top:10px;font-weight:700;color:#5a454c;font-size:16px}
+  .stat .cap{color:var(--ink2);font-size:13px;margin-top:4px}
+  .stat.bu .num{color:#d7748c}.stat.va .num{color:#5f7ba6}.stat.mixed .num{color:#c05f78}
+
+  /* comparison bars */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:600px){.duo{grid-template-columns:1fr}}
+  .cat-card{background:var(--card);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);border:2px solid #fff;position:relative;overflow:hidden}
+  .cat-card.bu{border-top:6px solid var(--bu)}.cat-card.va{border-top:6px solid var(--va)}
+  .cat-card .avatar{width:120px;margin:0 auto 12px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+  .cat-card .who{font-size:24px;font-weight:800;text-align:center}
+  .cat-card.bu .who{color:#d7748c}.cat-card.va .who{color:#5f7ba6}
+  .cat-card ul{list-style:none;padding:0;margin:16px 0 0}
+  .cat-card li{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed #f0d3d8;font-size:15px}
+  .cat-card li:last-child{border-bottom:0}
+  .cat-card li .v{font-weight:800}
+
+  /* bar chart */
+  .bar-row{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px;margin:12px 0}
+  .bar-row .t{font-weight:700;font-size:14.5px}
+  .bar-track{background:#fbe0e3;height:26px;border-radius:20px;overflow:hidden;display:flex}
+  .bar-seg{height:100%;display:flex;align-items:center;justify-content:flex-end;color:#fff;font-size:12px;font-weight:700;padding-right:8px;transition:width 1s}
+  .bar-row .n{font-weight:800;font-size:15px;text-align:right;color:#5a454c}
+  .legend{display:flex;gap:18px;justify-content:center;margin-top:10px;font-size:14px;font-weight:600}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+  /* word chips */
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:#fff;border:2px solid #f3cdd5;color:#7a5560;font-weight:700;padding:8px 14px;border-radius:20px;font-size:14px}
+  .chip .c{color:#c05f78;font-weight:800;margin-left:6px}
+
+  /* quote */
+  .quote{background:linear-gradient(135deg,#fff,#fff2f3);border-left:6px solid var(--accent);border-radius:16px;padding:18px 20px;margin:14px 0;font-size:16px;box-shadow:var(--shadow)}
+  .quote .who{font-weight:800;color:#c05f78;font-size:13px;display:block;margin-bottom:6px}
+  .quote .txt{font-style:italic;color:#5a454c}
+
+  /* meme list */
+  .meme{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 12px rgba(120,70,80,.08)}
+  .meme .ic{font-size:24px;line-height:1}
+  .meme .tx{font-weight:600;color:#5a454c}
+  .meme .tx small{display:block;font-weight:400;color:var(--ink2);margin-top:3px}
+
+  /* awards */
+  .award{background:linear-gradient(160deg,#fff,#fff6f5);border-radius:var(--r);padding:26px;text-align:center;box-shadow:var(--shadow);border:2px solid #ffe1e6;position:relative}
+  .award .medal{font-size:46px}
+  .award .title{font-size:20px;font-weight:800;color:#c05f78;margin:8px 0 4px}
+  .award .who{font-weight:800;font-size:18px}
+  .award .why{color:var(--ink2);font-size:14px;margin-top:8px}
+
+  /* summary edit */
+  .sum-card{background:var(--card);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);border:2px solid #fff}
+  .sum-line{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px dashed #f0d3d8}
+  .sum-line:last-child{border-bottom:0}
+  .sum-line .lab{flex:0 0 200px;font-weight:800;color:#c05f78}
+  .sum-line .val{flex:1;font-size:16px;color:#5a454c}
+  @media(max-width:600px){.sum-line{flex-direction:column}.sum-line .lab{flex-basis:auto}}
+  [contenteditable="true"]{outline:2px dashed transparent;transition:outline .15s;border-radius:6px;padding:2px 4px}
+  [contenteditable="true"]:focus{outline-color:var(--accent);background:#fff}
+  .edit-hint{display:none;text-align:center;color:var(--ink2);font-size:14px;margin-top:14px}
+  body.editing .edit-hint{display:block}
+  body.editing [contenteditable="true"]:hover{outline-color:#f0c3cc}
+
+  /* toolbar */
+  .toolbar{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;gap:10px}
+  .toolbar button{border:0;cursor:pointer;font-size:18px;width:52px;height:52px;border-radius:50%;box-shadow:var(--shadow);
+    background:#fff;color:#c05f78;font-weight:800;display:flex;align-items:center;justify-content:center;transition:transform .15s}
+  .toolbar button:hover{transform:translateY(-3px)}
+  .toolbar .primary{background:#e8899c;color:#fff}
+
+  footer{text-align:center;margin-top:70px;color:var(--ink2);font-size:14px}
+  footer .heart{color:#e8899c}
+  .divider{height:14px;background:radial-gradient(circle at 8px 8px, rgba(232,137,156,.25) 4px, transparent 5px);background-size:26px 14px;margin:44px 0}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== COVER ===== -->
+  <header class="cover">
+    <div class="badge b1">🦋</div>
+    <div class="badge b2">⭐</div>
+    <div class="badge b3">💌</div>
+    <div class="badge b4">🐾</div>
+    <h1 data-edit>ИТОГИ<br>ГОДА</h1>
+    <div class="sub" data-edit>наша переписка · октябрь — декабрь 2026</div>
+    <div class="names">
+      <span class="bu" data-edit>Бу🦋</span><span class="amp">♥</span><span class="va" data-edit>Вадим⭐</span>
+    </div>
+    <div class="cover-cats">
+      <img class="bu" src="assets/cat_bu.png" alt="Бу">
+      <img class="va" src="assets/cat_va.png" alt="Вадим">
+    </div>
+    <div class="dots"></div>
+  </header>
+
+  <!-- ===== 1. ЦИФРЫ ===== -->
+  <section class="reveal">
+    <div class="sec-head">
+      <h2><span class="em">📊</span> Наши цифры</h2>
+      <p>82 дня, которые превратились в целую вселенную</p>
+    </div>
+    <div class="grid cols3">
+      <div class="stat mixed"><div class="num" data-edit>25 166</div><div class="lbl">сообщений</div><div class="cap">вместе, от первого 👋 до сегодня</div></div>
+      <div class="stat mixed"><div class="num" data-edit>1 440</div><div class="lbl">голосовых</div><div class="cap">23 часа разговоров голосом</div></div>
+      <div class="stat mixed"><div class="num" data-edit>657</div><div class="lbl">стикеров</div><div class="cap">и 84 видео-кружка</div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="duo">
+      <div class="cat-card bu">
+        <img class="avatar" src="assets/cat_bu.png" alt="Бу">
+        <div class="who">Бу🦋</div>
+        <ul>
+          <li><span>Сообщений</span><span class="v">13 427</span></li>
+          <li><span>Текстовых</span><span class="v">12 345</span></li>
+          <li><span>Голосовых</span><span class="v">734 · 14,5 ч</span></li>
+          <li><span>Стикеров</span><span class="v">342</span></li>
+        </ul>
+      </div>
+      <div class="cat-card va">
+        <img class="avatar" src="assets/cat_va.png" alt="Вадим">
+        <div class="who">Вадим⭐</div>
+        <ul>
+          <li><span>Сообщений</span><span class="v">11 526</span></li>
+          <li><span>Текстовых</span><span class="v">10 317</span></li>
+          <li><span>Голосовых</span><span class="v">706 · 8,2 ч</span></li>
+          <li><span>Видео / кружки</span><span class="v">165 📹</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. ГОЛОСОВЫЕ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">🎙️</span> Часы голосовых</h2></div>
+    <div class="card">
+      <div class="bar-row">
+        <div class="t">Бу🦋</div>
+        <div class="bar-track"><div class="bar-seg" style="width:100%;background:#f4a9bd">14 ч 33 мин</div></div>
+        <div class="n">734</div>
+      </div>
+      <div class="bar-row">
+        <div class="t">Вадим⭐</div>
+        <div class="bar-track"><div class="bar-seg" style="width:56%;background:#9db6d6">8 ч 13 мин</div></div>
+        <div class="n">706</div>
+      </div>
+      <p class="note" style="margin-top:14px">Бу болтала голосом в 1,8 раза дольше — когда слова заканчиваются, включается голос. А Вадим компенсирует видео: <b>165 видео</b> против 6 у Бу 📹</p>
+    </div>
+  </section>
+
+  <!-- ===== 3. КТО ПЕРВЫМ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">☀️</span> Кто первым написал</h2><p>из 82 дней переписки</p></div>
+    <div class="grid cols2">
+      <div class="stat va"><div class="num" data-edit>62</div><div class="lbl">Вадим начал день</div><div class="cap">главный «доброе утро» 🌅</div></div>
+      <div class="stat bu"><div class="num" data-edit>20</div><div class="lbl">Бу начала день</div><div class="cap">и это не так мало 😏</div></div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>📈 Как росла переписка</h3>
+      <div class="bar-row">
+        <div class="t">Октябрь</div>
+        <div class="bar-track">
+          <div class="bar-seg" style="width:56%;background:#f4a9bd">7 001</div>
+          <div class="bar-seg" style="width:44%;background:#9db6d6">5 539</div>
+        </div>
+        <div class="n">12 540</div>
+      </div>
+      <div class="bar-row">
+        <div class="t">Ноябрь</div>
+        <div class="bar-track">
+          <div class="bar-seg" style="width:53%;background:#f4a9bd">3 898</div>
+          <div class="bar-seg" style="width:47%;background:#9db6d6">3 509</div>
+        </div>
+        <div class="n">7 407</div>
+      </div>
+      <div class="bar-row">
+        <div class="t">Декабрь</div>
+        <div class="bar-track">
+          <div class="bar-seg" style="width:50%;background:#f4a9bd">2 528</div>
+          <div class="bar-seg" style="width:50%;background:#9db6d6">2 478</div>
+        </div>
+        <div class="n">5 006</div>
+      </div>
+      <div class="legend"><span><i style="background:#f4a9bd"></i>Бу🦋</span><span><i style="background:#9db6d6"></i>Вадим⭐</span></div>
+      <p class="note" style="margin-top:14px">Октябрь — самый бурный: 7 001 сообщение от Бу. Пик активности — вечер 18:00, и у обоих 😌</p>
+    </div>
+  </section>
+
+  <!-- ===== 4. ЛАСКОВЫЕ ИМЕНА ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">💗</span> Как мы называли друг друга</h2></div>
+    <div class="duo">
+      <div class="cat-card bu">
+        <img class="avatar" src="assets/cat_bu2.png" alt="Бу">
+        <div class="who">Вадим → Бу</div>
+        <ul>
+          <li><span>«Булочка» 🥐</span><span class="v">131×</span></li>
+          <li><span>«Булка»</span><span class="v">99×</span></li>
+          <li><span>«Малыш / малыш»</span><span class="v">29×</span></li>
+          <li><span>«Солнышко» ☀️</span><span class="v">21×</span></li>
+          <li><span>«Принцесса» 👑</span><span class="v">18×</span></li>
+          <li><span>«Дорогая»</span><span class="v">17×</span></li>
+        </ul>
+      </div>
+      <div class="cat-card va">
+        <img class="avatar" src="assets/cat_va2.png" alt="Вадим">
+        <div class="who">Бу → Вадим</div>
+        <ul>
+          <li><span>«Лер» / «Лера»</span><span class="v">42×</span></li>
+          <li><span>«Колдун» 🧙</span><span class="v">3×</span></li>
+          <li><span>«Солнышко»</span><span class="v">3×</span></li>
+          <li><span>«Дорогой»</span><span class="v">6×</span></li>
+        </ul>
+        <p class="note" style="margin-top:14px">«Слышь, <b>колдун</b>, верни мне моё состояние» — фирменный заклинательный тон Бу ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. СМЕХ И МАТ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">😂</span> Смех и не всегда нежные слова</h2></div>
+    <div class="grid cols3">
+      <div class="stat bu"><div class="num" data-edit>5 888</div><div class="lbl">Бу смеялась</div><div class="cap">😂 — 1 587 раз</div></div>
+      <div class="stat va"><div class="num" data-edit>3 722</div><div class="lbl">Вадим смеялся</div><div class="cap">😂 — 646 раз</div></div>
+      <div class="stat mixed"><div class="num" data-edit>609</div><div class="lbl">«хх»-восклицаний</div><div class="cap">аххаха, хахахаха…</div></div>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>🤬 Кто ругается чаще</h3>
+      <div class="bar-row">
+        <div class="t">Бу🦋</div>
+        <div class="bar-track"><div class="bar-seg" style="width:100%;background:#f4a9bd">372</div></div>
+        <div class="n">372</div>
+      </div>
+      <div class="bar-row">
+        <div class="t">Вадим⭐</div>
+        <div class="bar-track"><div class="bar-seg" style="width:63%;background:#9db6d6">235</div></div>
+        <div class="n">235</div>
+      </div>
+      <p class="note" style="margin-top:14px">Бу — чемпион по «бля» (130), «епта» (71) и «пиздец» (60). Вадим отвечает «булочка» (127) и «конечно» (78). Баланс восстановлен 💅</p>
+    </div>
+  </section>
+
+  <!-- ===== 6. СТИКЕРЫ И ПЕСНИ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">🎭</span> Любимые стикеры и песни</h2></div>
+    <div class="duo">
+      <div class="card">
+        <h3>🎨 Топ стикеров</h3>
+        <div class="chips" style="margin-top:14px">
+          <span class="chip">😏<span class="c">60</span></span>
+          <span class="chip">😂<span class="c">46</span></span>
+          <span class="chip">💋<span class="c">37</span></span>
+          <span class="chip">😍<span class="c">32</span></span>
+          <span class="chip">❤️<span class="c">28</span></span>
+          <span class="chip">🥰<span class="c">28</span></span>
+          <span class="chip">😭<span class="c">20</span></span>
+          <span class="chip">😽<span class="c">17</span></span>
+        </div>
+        <p class="note" style="margin-top:16px">«😏» — коронован. У Вадима в топе 💋 и ❤️, у Бу — 🥰 и 💀 (когда всё пошло не так).</p>
+      </div>
+      <div class="card">
+        <h3>🎵 Музыка года</h3>
+        <div class="quote" style="margin-top:14px"><span class="who">Вадим⭐</span><span class="txt">«Cigarettes After Sex — „Apocalypse" — вот музыка, которая бы играла на нашем первом свидании»</span></div>
+        <div class="quote"><span class="who">Вадим⭐</span><span class="txt">«Слушала, кстати, в музыке наш совместный плейлист?»</span></div>
+        <p class="note" style="margin-top:10px">Вадим — наш генератор треков: делится яндекс-музыкой, поёт Лере песни и говорит, что «музыка добавляет атмосферу». А в душе — «трек на всю громкость» 🎶</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. СЛОВА ГОДА ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">🔤</span> Какие слова звучали чаще всего</h2></div>
+    <div class="card">
+      <h3>Топ слов в нашей переписке</h3>
+      <div class="chips" style="margin-top:14px">
+        <span class="chip">булочка<span class="c">131</span></span>
+        <span class="chip">хахахаха<span class="c">177</span></span>
+        <span class="chip">хаха<span class="c">220</span></span>
+        <span class="chip">спать<span class="c">129</span></span>
+        <span class="chip">тут<span class="c">134</span></span>
+        <span class="chip">вроде<span class="c">113</span></span>
+        <span class="chip">воть<span class="c">112</span></span>
+        <span class="chip">тобой<span class="c">103</span></span>
+        <span class="chip">сегодня<span class="c">92</span></span>
+        <span class="chip">ладно<span class="c">173</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. ДИАЛОГ + ОШИБКА ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">💬</span> Самый длинный диалог и мем года</h2></div>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>⏱️ Рекорд болтовни</h3>
+        <div class="stat mixed" style="box-shadow:none;background:#fff;padding:14px;margin-top:12px"><div class="num">1 076</div><div class="lbl">сообщений без перерыва</div></div>
+        <p class="note" style="margin-top:14px">25–26 октября, с 14:03 до 00:02 — <b>10 часов</b> не прерываясь. Завершилось: <i>«Не скучай, скоро булу ❤️»</i>. А ещё в чате было сообщение из «единиц» — целая река 11111111… 🌊</p>
+      </div>
+      <div class="card">
+        <h3>🐛 Самая смешная опечатка</h3>
+        <div class="quote" style="margin-top:12px"><span class="who">Вадим⭐</span><span class="txt">«Да, я <b>услышаль</b>» · «Я тебя <b>услышаль</b>, услышал 😏»</span></div>
+        <p class="note" style="margin-top:12px">«Услышаль» вместо «услышал» закрепилось как личная фишка. Вадим ещё «непослышал» и «непонял» (14 раз). Бу отвечает «угу» (57) и «неа» (57) — краткость сестра таланта 😌</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. МЕМЫ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">🐾</span> Наши локальные мемы и фразы-внутряки</h2></div>
+    <div class="grid cols2">
+      <div class="meme"><span class="ic">🥐</span><span class="tx">«Булочка / Булка»<small>Вадим называет Леру 230+ раз. Это уже не имя, а бренд 🏷️</small></span></div>
+      <div class="meme"><span class="ic">🌌</span><span class="tx">«Вселенная меня не услышала»<small>Бу, когда всё пошло не по плану. Иногда — «вселенная услышала» 🙏</small></span></div>
+      <div class="meme"><span class="ic">🧙</span><span class="tx">«Слышь, колдун, верни мне моё состояние»<small>Фирменное обращение к Вадиму как к хранителю равновесия ✨</small></span></div>
+      <div class="meme"><span class="ic">🎶</span><span class="tx">«Вперёд и с песней»<small>И «Сегодня на музыкальной волне рок 🤘» — Вадим в душе с треком на всю громкость</small></span></div>
+      <div class="meme"><span class="ic">🍢</span><span class="tx">«Такояки adventure»<small>«Из такояки доносятся подозрительные ГОГОГО… начинается новая зимняя арка»</small></span></div>
+      <div class="meme"><span class="ic">💅</span><span class="tx">«Стилболляки»<small>Румяные такояки с соусом песто и вафельной крошкой — блюдо-мем</small></span></div>
+    </div>
+  </section>
+
+  <!-- ===== 10. НАГРАДЫ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">🏆</span> Наши награды</h2><p>церемония, которой не было, но которую мы заслужили</p></div>
+    <div class="grid cols3">
+      <div class="award"><div class="medal">🚚</div><div class="title">Главный по логистике</div><div class="who" data-edit>Вадим⭐</div><div class="why">Следит, чтобы «скоро булу» действительно скоро. Планирует, где, во сколько и как всё должно быть.</div></div>
+      <div class="award"><div class="medal">💡</div><div class="title">Генератор идей</div><div class="who" data-edit>Бу🦋</div><div class="why">От плейлистов до «такояки adventure» и философских «а если бы твоё состояние было песней…». Мозг не выключается.</div></div>
+      <div class="award"><div class="medal">🍜</div><div class="title">Спасатель от голода</div><div class="who" data-edit>Вадим⭐</div><div class="why">Знает, что можно есть, а что — нет, и всегда найдёт, чем подкормить (Луну тоже 🐈).</div></div>
+      <div class="award"><div class="medal">😂</div><div class="title">Чемпион по смеху</div><div class="who" data-edit>Бу🦋</div><div class="why">5 888 случаев смеха и 1 587 😂. Бу смеётся громче, чаще и охотнее.</div></div>
+      <div class="award"><div class="medal">🎙️</div><div class="title">Голосовой рекордсмен</div><div class="who" data-edit>Бу🦋</div><div class="why">14,5 часов голосовых — болтает, когда текст заканчивается. А Вадим — 165 видео в ответ 📹.</div></div>
+      <div class="award"><div class="medal">☀️</div><div class="title">Доброе утро года</div><div class="who" data-edit>Вадим⭐</div><div class="why">62 раза начал день первым. «Просыпайся, пора покорять этот мир» — и трек на всю громкость.</div></div>
+    </div>
+  </section>
+
+  <!-- ===== 11. МИНИ-ИТОГИ ===== -->
+  <section class="reveal">
+    <div class="sec-head"><h2><span class="em">💌</span> Наши мини-итоги</h2><p>нажми ✏️ справа внизу и допиши своё</p></div>
+    <div class="sum-card">
+      <div class="sum-line"><div class="lab">🌟 Главный момент</div><div class="val" data-edit>10 часов диалога без перерыва 25–26 октября — и «Не скучай, скоро булу ❤️». Когда 1 076 сообщений превращаются в одно целое, это и есть главное.</div></div>
+      <div class="sum-line"><div class="lab">🤍 Спасибо тебе за…</div><div class="val" data-edit>«Булочка» (131 раз!), за треки в душе, за то, что слушаешь, когда я ною, и за 62 «доброе утро». За то, что вселенная наконец-то услышала.</div></div>
+      <div class="sum-line"><div class="lab">😅 Наш мем / слово года</div><div class="val" data-edit>«Булочка» 🥐 — и, конечно, «услышаль». Плюс «колдун», «вселенная не услышала» и «такояки adventure». Словарь, которого нет ни у кого.</div></div>
+      <div class="sum-line"><div class="lab">📚 Чему научились в общении</div><div class="val" data-edit>Говорить «угу» и «неа» вместо длинных тирад. Что «бля» и «конечно» — на одном уровне. И что 23 часа голосовых — это не много, а в самый раз.</div></div>
+      <div class="sum-line"><div class="lab">🚀 Хочу в следующем этапе</div><div class="val" data-edit>Больше «скоро булу», меньше «вселенная не услышала». Совместный плейлист, который звучит на первом свидании. И чтобы оба начали день чаще, чем 62/20.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    сделано с <span class="heart">♥</span> по нашей переписке · 25 166 сообщений · <br>
+    Бу🦋 &amp; Вадим⭐ · октябрь — декабрь 2026
+  </footer>
+</div>
+
+<div class="toolbar">
+  <button id="shareBtn" title="Переслать (скопировать ссылку)">🔗</button>
+  <button id="editBtn" title="Редактировать" class="primary">✏️</button>
+</div>
+<div class="edit-hint" style="position:fixed;left:0;right:0;bottom:78px;text-align:center">✏️ режим редактирования — кликни по любому тексту и измени</div>
+
+<script>
+// reveal on scroll
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// edit mode
+const body=document.body;
+let editing=false, saved=false;
+const KEY='yearReviewTexts';
+document.querySelectorAll('[data-edit]').forEach(el=>el.setAttribute('contenteditable','false'));
+function setEdit(on){
+  editing=on;
+  body.classList.toggle('editing',on);
+  document.querySelectorAll('[data-edit]').forEach(el=>el.setAttribute('contenteditable', on?'true':'false'));
+  document.getElementById('editBtn').textContent=on?'💾':'✏️';
+  document.getElementById('editBtn').classList.toggle('primary',!on);
+  if(on) document.getElementById('editBtn').title='Сохранить'; else document.getElementById('editBtn').title='Редактировать';
+}
+document.getElementById('editBtn').onclick=()=>{
+  if(!editing){ setEdit(true); }
+  else {
+    const data={};
+    document.querySelectorAll('[data-edit]').forEach((el,i)=>{ data['e'+i]=el.innerHTML; });
+    localStorage.setItem(KEY, JSON.stringify(data));
+    setEdit(false);
+    const b=document.getElementById('editBtn'); b.textContent='✓'; setTimeout(()=>{ if(!editing) b.textContent='✏️'; },1200);
+  }
+};
+// restore
+try{
+  const s=localStorage.getItem(KEY);
+  if(s){ const d=JSON.parse(s); document.querySelectorAll('[data-edit]').forEach((el,i)=>{ if(d['e'+i]!==undefined) el.innerHTML=d['e'+i]; }); }
+}catch(e){}
+
+// share: copy URL
+document.getElementById('shareBtn').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(location.href); }
+  catch(e){
+    const i=document.createElement('input'); i.value=location.href; document.body.appendChild(i); i.select(); document.execCommand('copy'); i.remove();
+  }
+  const b=document.getElementById('shareBtn'); b.textContent='✓'; setTimeout(()=>b.textContent='🔗',1200);
+};
+</script>
+</body>
+</html>
