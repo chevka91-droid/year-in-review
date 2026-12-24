@@ -12,7 +12,7 @@
    git add .
    git commit -m "Итоги года 💗"
    git branch -M main
-   git remote add origin https://github.com/ТВОЙ_ЛОГИН/year-in-review.git
+   git remote add origin https://github.com/chevka91-droid/year-in-review.git
    git push -u origin main
    ```
 
@@ -20,7 +20,7 @@
 4. Через 1–2 минуты сайт будет доступен по адресу:
 
    ```
-   https://ТВОЙ_ЛОГИН.github.io/year-in-review/
+   https://chevka91-droid.github.io/year-in-review/
    ```
 
 > Это и есть ссылка для пересылки.
