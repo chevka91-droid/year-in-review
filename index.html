@@ -29,9 +29,8 @@
     font-size:clamp(15px,2.4vw,20px);font-weight:700;color:#c05f78;box-shadow:var(--shadow)}
   .cover .names{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0 24px;font-weight:800;font-size:clamp(20px,3.5vw,30px)}
   .cover .names .bu{color:#d7748c}.cover .names .va{color:#5f7ba6}.cover .names .amp{color:#c05f78;font-size:.8em}
-  .cover-cats{display:flex;justify-content:center;align-items:flex-end;gap:6px;position:relative;z-index:2}
-  .cover-cats img{width:clamp(120px,20vw,190px);filter:drop-shadow(0 10px 16px rgba(120,70,80,.22));animation:bob 3.4s ease-in-out infinite}
-  .cover-cats img.va{animation-delay:.6s}
+  .cover-cats{display:flex;justify-content:center;align-items:flex-end;gap:10px;position:relative;z-index:2}
+  .cover-cats .cat{width:clamp(140px,23vw,215px)}
   .badge{position:absolute;z-index:3;font-size:34px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.15));animation:float 4s ease-in-out infinite}
   .badge.b1{left:8%;top:14%}
   .badge.b2{right:8%;top:12%;animation-delay:1.2s}
@@ -136,6 +135,44 @@
 
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
   .reveal.in{opacity:1;transform:none}
+
+  /* ---------- ANIMATED CATS ---------- */
+  .cat{position:relative;display:inline-block;filter:drop-shadow(0 8px 14px rgba(120,70,80,.20))}
+  .cat svg{display:block;width:100%;height:auto;animation:catbob 3.6s ease-in-out infinite;transform-origin:50% 88%}
+  .cat.bu svg{animation-delay:.2s}
+  .cat.va svg{animation-delay:.9s}
+  .cat .tail{transform-box:fill-box;transform-origin:14% 82%;animation:tail 2.6s ease-in-out infinite}
+  .cat.bu .tail{animation-delay:.4s}
+  .cat.va .tail{animation-delay:1.2s}
+  .cat .ear{transform-box:fill-box;transform-origin:50% 100%}
+  .cat .ear-l{animation:earL 5.2s ease-in-out infinite}
+  .cat .ear-r{animation:earR 6.1s ease-in-out infinite;animation-delay:.6s}
+  .cat .pupil{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+  .cat.bu .pupil{animation-delay:.7s}
+  .cat.va .pupil{animation-delay:1.5s}
+  .cat .spark{animation:sparkle 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .cat .spark.s2{animation-delay:1.1s}.cat .spark.s3{animation-delay:2s}
+  .cat .butterfly{animation:flit 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .cat .star{animation:starPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+  /* peeking cats at section corners */
+  .peek{display:block;width:clamp(48px,6.5vw,64px);margin:0 auto 6px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(120,70,80,.22))}
+  .peek svg{display:block;width:100%;height:auto;animation:peekbob 4.2s ease-in-out infinite;transform-origin:50% 100%}
+  .peek .pupil{transform-box:fill-box;transform-origin:center;animation:blink 4.4s infinite}
+  .peek .tail{transform-box:fill-box;transform-origin:10% 90%;animation:tail 2.8s ease-in-out infinite}
+  .peek .ear{transform-box:fill-box;transform-origin:50% 100%}
+  .peek .ear-r{animation:earR 5.8s ease-in-out infinite}
+
+  @keyframes catbob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-9px) rotate(-1.6deg)}55%{transform:translateY(-3px)}78%{transform:translateY(-11px) rotate(1.4deg)}}
+  @keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+  @keyframes earL{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}95%{transform:rotate(5deg)}}
+  @keyframes earR{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(12deg)}92%{transform:rotate(-4deg)}}
+  @keyframes blink{0%,91%,96%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+  @keyframes sparkle{0%,100%{opacity:.15;transform:scale(.55)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+  @keyframes flit{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(6px,-10px) rotate(14deg)}50%{transform:translate(-4px,-16px) rotate(-10deg)}75%{transform:translate(-8px,-6px) rotate(8deg)}}
+  @keyframes starPulse{0%,100%{transform:scale(.9);opacity:.85}50%{transform:scale(1.25) rotate(20deg);opacity:1}}
+  @keyframes peekbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) rotate(3deg)}}
+  @media(prefers-reduced-motion:reduce){.cat svg,.cat *,.peek svg,.peek *,.badge,.cover-cats img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -153,8 +190,8 @@
       <span class="bu" data-edit>Бу🦋</span><span class="amp">♥</span><span class="va" data-edit>Вадим⭐</span>
     </div>
     <div class="cover-cats">
-      <img class="bu" src="assets/cat_bu.png" alt="Бу">
-      <img class="va" src="assets/cat_va.png" alt="Вадим">
+      <span class="cat bu" id="cat-bu" role="img" aria-label="Бу"></span>
+      <span class="cat va" id="cat-va" role="img" aria-label="Вадим"></span>
     </div>
     <div class="dots"></div>
   </header>
@@ -376,9 +413,9 @@
       <div class="meme"><span class="ic">🥐</span><span class="tx">«Булочка / Булка»<small>Вадим называет Леру 230+ раз. Это уже не имя, а бренд 🏷️</small></span></div>
       <div class="meme"><span class="ic">🌌</span><span class="tx">«Вселенная меня не услышала»<small>Бу, когда всё пошло не по плану. Иногда — «вселенная услышала» 🙏</small></span></div>
       <div class="meme"><span class="ic">🧙</span><span class="tx">«Слышь, колдун, верни мне моё состояние»<small>Фирменное обращение к Вадиму как к хранителю равновесия ✨</small></span></div>
-      <div class="meme"><span class="ic">🎶</span><span class="tx">«Вперёд и с песней»<small>И «Сегодня на музыкальной волне рок 🤘» — Вадим в душе с треком на всю громкость</small></span></div>
-      <div class="meme"><span class="ic">🍢</span><span class="tx">«Такояки adventure»<small>«Из такояки доносятся подозрительные ГОГОГО… начинается новая зимняя арка»</small></span></div>
-      <div class="meme"><span class="ic">💅</span><span class="tx">«Стилболляки»<small>Румяные такояки с соусом песто и вафельной крошкой — блюдо-мем</small></span></div>
+      <div class="meme"><span class="ic">🎶</span><span class="tx">«Вперёд и с песней»<small>«Сегодня на музыкальной волне рок 🤘» — Вадим в душе с треком на всю громкость</small></span></div>
+      <div class="meme"><span class="ic">🌙</span><span class="tx">«Смари луна»<small>Наш котик в 80 сообщениях. Не «свари», а «смари» — так и закрепилось, и всё понятно без слов 😌</small></span></div>
+      <div class="meme"><span class="ic">🤏</span><span class="tx">«Угу» / «Неа»<small>57 × «угу» и 57 × «неа» — вся философия общения в двух слогах. Краткость — сестра таланта 😏</small></span></div>
     </div>
   </section>
 
@@ -401,7 +438,7 @@
     <div class="sum-card">
       <div class="sum-line"><div class="lab">🌟 Главный момент</div><div class="val" data-edit>10 часов диалога без перерыва 25–26 октября — и «Не скучай, скоро булу ❤️». Когда 1 076 сообщений превращаются в одно целое, это и есть главное.</div></div>
       <div class="sum-line"><div class="lab">🤍 Спасибо тебе за…</div><div class="val" data-edit>«Булочка» (131 раз!), за треки в душе, за то, что слушаешь, когда я ною, и за 62 «доброе утро». За то, что вселенная наконец-то услышала.</div></div>
-      <div class="sum-line"><div class="lab">😅 Наш мем / слово года</div><div class="val" data-edit>«Булочка» 🥐 — и, конечно, «услышаль». Плюс «колдун», «вселенная не услышала» и «такояки adventure». Словарь, которого нет ни у кого.</div></div>
+      <div class="sum-line"><div class="lab">😅 Наш мем / слово года</div><div class="val" data-edit>«Булочка» 🥐 — и, конечно, «услышаль». Плюс «колдун», «вселенная не услышала» и «смари луна» 🌙. Словарь, которого нет ни у кого.</div></div>
       <div class="sum-line"><div class="lab">📚 Чему научились в общении</div><div class="val" data-edit>Говорить «угу» и «неа» вместо длинных тирад. Что «бля» и «конечно» — на одном уровне. И что 23 часа голосовых — это не много, а в самый раз.</div></div>
       <div class="sum-line"><div class="lab">🚀 Хочу в следующем этапе</div><div class="val" data-edit>Больше «скоро булу», меньше «вселенная не услышала». Совместный плейлист, который звучит на первом свидании. И чтобы оба начали день чаще, чем 62/20.</div></div>
     </div>
@@ -423,6 +460,55 @@
 // reveal on scroll
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---------- animated cats ----------
+function starPath(cx,cy,r){let p='';for(let i=0;i<10;i++){const rr=i%2?r*.45:r;const a=Math.PI/5*i-Math.PI/2;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1)+' ';}return p+'Z';}
+const SPARK='<path class="spark" d="M0 -7 L1.6 -1.6 7 0 1.6 1.6 0 7 -1.6 1.6 -7 0 -1.6 -1.6Z"/>';
+function catSVG(o){const c=o.c;
+  const tail='<g class="tail"><path d="M118 262 C70 256 54 216 66 174" fill="none" stroke="'+c.fur+'" stroke-width="24" stroke-linecap="round"/><path d="M118 262 C70 256 54 216 66 174" fill="none" stroke="#3a2e35" stroke-width="8" stroke-linecap="round" opacity=".55"/></g>';
+  const sparkles='<g transform="translate(330 58)"><g fill="#ffd98a" class="s1">'+SPARK+'</g></g><g transform="translate(70 52) scale(.72)"><g fill="#ffd98a" class="s2">'+SPARK+'</g></g>';
+  const deco=c.butterfly
+   ? '<g class="butterfly" transform="translate(296 40)"><path d="M0 0 C-10 -12 -24 -10 -22 2 C-20 12 -8 12 0 4 Z" fill="#f4a9bd" stroke="#3a2e35" stroke-width="3" stroke-linejoin="round"/><path d="M0 0 C10 -12 24 -10 22 2 C20 12 8 12 0 4 Z" fill="#f7d9e3" stroke="#3a2e35" stroke-width="3" stroke-linejoin="round"/><line x1="0" y1="2" x2="0" y2="14" stroke="#3a2e35" stroke-width="3" stroke-linecap="round"/></g>'
+   : '<g class="star" transform="translate(300 56)"><path d="'+starPath(0,0,13)+'" fill="#ffd98a" stroke="#e8a94e" stroke-width="2.5" stroke-linejoin="round"/></g>';
+  const eyes=c.wink
+   ? '<circle class="pupil" cx="188" cy="152" r="16" fill="#3a2e35"/><circle cx="182" cy="145" r="5" fill="#fff"/><path d="M256 154 q16 -20 32 0" stroke="#3a2e35" stroke-width="8" fill="none" stroke-linecap="round"/>'
+   : '<circle class="pupil" cx="188" cy="152" r="16" fill="#3a2e35"/><circle cx="182" cy="145" r="5" fill="#fff"/><circle class="pupil" cx="272" cy="152" r="16" fill="#3a2e35"/><circle cx="266" cy="145" r="5" fill="#fff"/>';
+  return '<svg viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">'
+  +'<path class="ear ear-l" d="M120 125 L98 35 L188 90 Z" fill="'+c.fur+'" stroke="#3a2e35" stroke-width="7" stroke-linejoin="round"/><path d="M133 108 L122 58 L173 92 Z" fill="'+c.inner+'"/>'
+  +'<path class="ear ear-r" d="M280 125 L302 35 L212 90 Z" fill="'+c.fur+'" stroke="#3a2e35" stroke-width="7" stroke-linejoin="round"/><path d="M267 108 L278 58 L227 92 Z" fill="'+c.inner+'"/>'
+  +tail
+  +'<ellipse cx="200" cy="185" rx="145" ry="130" fill="'+c.fur+'" stroke="#3a2e35" stroke-width="7"/>'
+  +'<ellipse cx="138" cy="208" rx="27" ry="16" fill="'+c.blush+'" opacity="0.75"/><ellipse cx="262" cy="208" rx="27" ry="16" fill="'+c.blush+'" opacity="0.75"/>'
+  +eyes
+  +'<path d="M222 178 q8 9 16 0" stroke="'+c.nose+'" stroke-width="6" fill="none" stroke-linecap="round"/>'
+  +'<path d="M230 192 q11 13 22 0" stroke="#3a2e35" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M230 192 q-11 13 -22 0" stroke="#3a2e35" stroke-width="7" fill="none" stroke-linecap="round"/>'
+  +'<g stroke="#3a2e35" stroke-width="4" stroke-linecap="round" opacity="0.85"><line x1="148" y1="188" x2="104" y2="182"/><line x1="148" y1="200" x2="106" y2="206"/><line x1="312" y1="188" x2="356" y2="182"/><line x1="312" y1="200" x2="354" y2="206"/></g>'
+  +deco+sparkles+'</svg>';
+}
+function peekSVG(o){const c=o.c;
+  return '<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">'
+  +'<path class="tail" d="M218 250 C258 244 268 212 258 184" fill="none" stroke="'+c.fur+'" stroke-width="18" stroke-linecap="round"/>'
+  +'<path class="ear ear-l" d="M92 152 L74 62 L150 112 Z" fill="'+c.fur+'" stroke="#3a2e35" stroke-width="6" stroke-linejoin="round"/><path d="M102 138 L92 90 L134 118 Z" fill="'+c.inner+'"/>'
+  +'<path class="ear ear-r" d="M208 152 L226 62 L150 112 Z" fill="'+c.fur+'" stroke="#3a2e35" stroke-width="6" stroke-linejoin="round"/><path d="M198 138 L208 90 L166 118 Z" fill="'+c.inner+'"/>'
+  +'<ellipse cx="150" cy="210" rx="102" ry="92" fill="'+c.fur+'" stroke="#3a2e35" stroke-width="6"/>'
+  +'<ellipse cx="106" cy="228" rx="18" ry="11" fill="'+c.blush+'" opacity="0.75"/><ellipse cx="194" cy="228" rx="18" ry="11" fill="'+c.blush+'" opacity="0.75"/>'
+  +'<circle class="pupil" cx="128" cy="182" r="12" fill="#3a2e35"/><circle cx="124" cy="177" r="4" fill="#fff"/>'
+  +'<circle class="pupil" cx="172" cy="182" r="12" fill="#3a2e35"/><circle cx="168" cy="177" r="4" fill="#fff"/>'
+  +'<path d="M166 204 q7 7 14 0" stroke="'+c.nose+'" stroke-width="5" fill="none" stroke-linecap="round"/>'
+  +'<path d="M173 215 q8 10 17 0" stroke="#3a2e35" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M173 215 q-8 10 -17 0" stroke="#3a2e35" stroke-width="6" fill="none" stroke-linecap="round"/>'
+  +'</svg>';
+}
+const CATBU={fur:'#f7d9e3',inner:'#f3b8c9',blush:'#f3a0b8',nose:'#8b5e6b',butterfly:true};
+const CATVA={fur:'#dce7f5',inner:'#a9c2e0',blush:'#b9cbe6',nose:'#5b6f8a',wink:true};
+document.getElementById('cat-bu').innerHTML=catSVG({c:CATBU});
+document.getElementById('cat-va').innerHTML=catSVG({c:CATVA});
+
+// peeking cats: one centered above each section header
+const heads=document.querySelectorAll('.sec-head');
+heads.forEach((h,i)=>{
+  const p=document.createElement('span');p.className='peek';p.innerHTML=peekSVG({c:i%2?CATVA:CATBU});
+  h.insertBefore(p,h.firstChild);
+});
 
 // edit mode
 const body=document.body;
